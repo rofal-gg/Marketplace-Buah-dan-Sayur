@@ -1,0 +1,105 @@
+CHECKLIST TES & DEMO WEBSITE SEGARMART
+Sistem Informasi Toko Buah & Sayur Segar (Laravel 13 + Bootstrap 5 + Fruitables)
+================================================================================
+
+AKUN DEMO (SEEDER)
+------------------
+- Pelanggan : budi@segarmart.test / password123
+- Admin     : admin@segarmart.test / password123
+
+
+1. SKENARIO GUEST (BELUM LOGIN)
+-------------------------------
+[ ] Beranda (/)
+    - Cek hero banner, 4 kartu keunggulan, tab kategori (Semua Produk, Buah Segar,
+      Sayuran Segar, dll.), carousel produk organik, dan rekomendasi hemat.
+
+[ ] Katalog Produk (/katalog)
+    - Cari produk dengan kata kunci (contoh: "Jeruk" atau "Malang").
+    - Filter kategori lewat daftar kategori di sidebar kiri.
+    - Aktifkan toggle "Hanya Produk Organik".
+    - Ubah urutan ("Terbaru", "Harga Termurah", "Harga Termahal", "Nama (A-Z)").
+
+[ ] Detail Produk (/produk/{id})
+    - Cek harga, satuan, asal daerah, badge Organik, deskripsi, dan stok tersedia.
+    - Pastikan pengunjung belum login melihat ajakan Masuk / Daftar Akun.
+
+[ ] Registrasi Akun Baru (/register)
+    - Uji validasi gagal (contoh: kata sandi < 8 karakter atau email sudah terdaftar).
+    - Daftar akun baru dengan data valid -> otomatis login dan masuk Beranda.
+
+[ ] Proteksi Rute Guest
+    - Coba buka /keranjang, /checkout, /alamat, /pesanan, atau /admin saat belum
+      login -> harus diarahkan ke /login.
+
+
+2. SKENARIO PELANGGAN (budi@segarmart.test)
+-------------------------------------------
+[ ] Keranjang Belanja (/keranjang)
+    - Tambah 2-3 produk dari /katalog atau /produk/{id}, cek badge angka keranjang
+      di navbar bertambah.
+    - Coba tambah jumlah melebihi stok -> muncul pesan stok tidak mencukupi.
+    - Ubah jumlah item di /keranjang lalu klik "Update".
+    - Hapus 1 item dari keranjang.
+
+[ ] Manajemen Alamat Pengiriman (/alamat)
+    - Cek 2 alamat bawaan (Rumah sebagai Alamat Utama, dan Kantor).
+    - Tambah alamat baru (/alamat/tambah) dan ubah alamat.
+    - Klik "Jadikan Alamat Utama" pada alamat lain -> badge Alamat Utama pindah.
+    - Coba hapus alamat yang dipakai pesanan contoh TBS-20261201-0001 -> sistem
+      menolak agar riwayat pesanan tetap aman.
+
+[ ] Checkout & Kalkulasi Otomatis (/checkout)
+    - Pilih alamat pengiriman (atau klik "+ Tambah Alamat").
+    - Ganti Jenis Pengiriman (Instan Kurir, Same Day, Reguler Segar, Ambil di Toko)
+      -> cek Ongkos Kirim dan Total Bayar otomatis berubah (Reguler Segar gratis
+      jika subtotal >= Rp 150.000).
+    - Pilih Jadwal Antar (Pagi / Siang / Sore) dan isi catatan opsional.
+    - Pilih Metode Pembayaran (Transfer Bank / QRIS / E-Wallet / COD).
+    - Klik "Buat Pesanan Sekarang" -> masuk ke detail pesanan kode TBS-...,
+      keranjang menjadi kosong, dan stok produk berkurang sesuai jumlah beli.
+
+[ ] Riwayat & Pembatalan Pesanan (/pesanan)
+    - Buka pesanan baru (status Menunggu) -> klik "Batalkan Pesanan" -> status
+      menjadi Dibatalkan dan cek di katalog bahwa stok produk kembali semula.
+    - Buka pesanan contoh TBS-20261201-0001 (status Dikirim) -> tombol Batalkan
+      Pesanan tidak tampil.
+
+[ ] Batas Akses Peran
+    - Saat login sebagai Pelanggan, buka /admin -> harus ditolak (403).
+
+
+3. SKENARIO ADMIN (admin@segarmart.test)
+----------------------------------------
+[ ] Dashboard Admin (/admin)
+    - Login Admin otomatis masuk ke /admin.
+    - Cek 4 kartu ringkasan (Produk Aktif, Pesanan Menunggu, Total Pelanggan,
+      Pendapatan Lunas), Pesanan Masuk Terbaru, dan Stok Perlu Perhatian.
+
+[ ] Manajemen Kategori (/admin/kategori)
+    - Tambah kategori baru (slug terisi otomatis), ubah kategori.
+    - Coba hapus kategori yang masih punya produk -> ditolak dengan pesan error.
+    - Hapus kategori kosong -> berhasil.
+
+[ ] Manajemen Produk & Stok (/admin/produk)
+    - Tambah produk baru dengan upload foto (JPG/PNG/WEBP maks 2 MB) -> cek tampil
+      di /katalog.
+    - Ubah stok langsung lewat kolom "Kelola Stok Cepat" di tabel produk.
+    - Nonaktifkan 1 produk ("Tampilkan di Katalog" dimatikan) -> cek produk hilang
+      dari /katalog dan /produk/{id} mengembalikan 404.
+
+[ ] Manajemen Pesanan Masuk (/admin/pesanan)
+    - Filter pesanan berdasarkan status atau cari kode pesanan.
+    - Buka "Detail & Proses" pesanan baru -> cek data pelanggan & alamat lengkap.
+    - Ubah Status Pembayaran menjadi "Lunas" -> waktu bayar tercatat dan status
+      pesanan "Menunggu" otomatis menjadi "Dibayar".
+    - Ubah Status Pesanan bertahap: Dikemas -> Dikirim -> Selesai, lalu cek dari
+      akun Pelanggan di /pesanan bahwa statusnya ikut berubah.
+    - Uji ubah status pesanan lain menjadi "Dibatalkan" -> stok produk otomatis
+      kembali.
+
+
+4. CEK RESPONSIF & TAMPILAN (BOOTSTRAP 5)
+-----------------------------------------
+[ ] Buka DevTools browser (F12 -> mode HP/Tablet) dan cek Beranda, Katalog,
+    Keranjang, Checkout, serta menu offcanvas sidebar mobile di Panel Admin.
