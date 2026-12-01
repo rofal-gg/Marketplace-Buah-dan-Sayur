@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProdukController extends Controller
@@ -130,7 +131,7 @@ class ProdukController extends Controller
             'kategori_id' => ['required', 'integer', 'exists:kategori,id'],
             'nama' => ['required', 'string', 'max:150'],
             'deskripsi' => ['nullable', 'string'],
-            'satuan' => ['required', 'string', 'max:30'],
+            'satuan' => ['required', 'string', 'max:20', Rule::in(['kg', 'ons', 'ikat', 'pack', 'buah'])],
             'harga' => ['required', 'integer', 'min:100'],
             'stok' => ['required', 'numeric', 'min:0', 'max:999999'],
             'asal_daerah' => ['required', 'string', 'max:100'],
@@ -139,7 +140,8 @@ class ProdukController extends Controller
         ], [
             'kategori_id.required' => 'Kategori wajib dipilih.',
             'nama.required' => 'Nama produk wajib diisi.',
-            'satuan.required' => 'Satuan wajib diisi (misal: kg, ikat, pack).',
+            'satuan.required' => 'Satuan wajib diisi (kg, ons, ikat, pack, atau buah).',
+            'satuan.in' => 'Satuan harus salah satu dari: kg, ons, ikat, pack, buah.',
             'harga.required' => 'Harga produk wajib diisi.',
             'harga.integer' => 'Harga harus berupa bilangan bulat.',
             'harga.min' => 'Harga minimal Rp 100.',

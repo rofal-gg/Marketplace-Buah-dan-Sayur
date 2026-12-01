@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('pesanan_id')->constrained('pesanan')->cascadeOnDelete();
             $table->foreignId('produk_id')->constrained('produk')->restrictOnDelete();
             $table->string('nama_produk', 150);
-            $table->string('satuan', 30);
+            $table->string('satuan', 20);
             $table->integer('harga_satuan');
             $table->decimal('jumlah', 10, 2);
             $table->integer('total_harga');

@@ -42,7 +42,7 @@
                                 <label for="satuan" class="form-label fw-semibold">Satuan *</label>
                                 <input type="text" id="satuan" name="satuan" value="{{ old('satuan', $produk->satuan) }}"
                                        class="form-control @error('satuan') is-invalid @enderror"
-                                       placeholder="kg / ikat / pack / sisir" required>
+                                       placeholder="kg / ons / ikat / pack / buah" required>
                             </div>
                             <div class="col-md-4">
                                 <label for="stok" class="form-label fw-semibold">Stok *</label>

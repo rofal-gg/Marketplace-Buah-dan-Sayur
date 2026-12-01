@@ -51,8 +51,8 @@ AKUN DEMO (SEEDER)
 
 [ ] Checkout & Kalkulasi Otomatis (/checkout)
     - Pilih alamat pengiriman (atau klik "+ Tambah Alamat").
-    - Ganti Jenis Pengiriman (Instan Kurir, Same Day, Reguler Segar, Ambil di Toko)
-      -> cek Ongkos Kirim dan Total Bayar otomatis berubah (Reguler Segar gratis
+    - Ganti Jenis Pengiriman (Kurir Toko, Ojek Online, Ambil di Toko)
+      -> cek Ongkos Kirim dan Total Bayar otomatis berubah (Kurir Toko gratis
       jika subtotal >= Rp 150.000).
     - Pilih Jadwal Antar (Pagi / Siang / Sore) dan isi catatan opsional.
     - Pilih Metode Pembayaran (Transfer Bank / QRIS / E-Wallet / COD).

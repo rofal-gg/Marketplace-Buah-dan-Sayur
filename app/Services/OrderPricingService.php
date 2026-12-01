@@ -35,20 +35,15 @@ class OrderPricingService
     public static function jenisPengiriman(): array
     {
         return [
-            'instan' => [
-                'label' => 'Instan Kurir (2-3 Jam)',
-                'estimasi' => 'Tiba di hari yang sama dalam 2-3 jam',
-                'biaya' => 15000,
-            ],
-            'same_day' => [
-                'label' => 'Same Day Delivery',
-                'estimasi' => 'Dikirim sesuai jadwal antar hari ini',
-                'biaya' => 10000,
-            ],
-            'reguler' => [
-                'label' => 'Reguler Segar',
-                'estimasi' => 'Gratis ongkir untuk belanja >= Rp 150.000',
+            'kurir_toko' => [
+                'label' => 'Kurir Toko',
+                'estimasi' => 'Dikirim oleh kurir toko',
                 'biaya' => 7000,
+            ],
+            'ojek_online' => [
+                'label' => 'Ojek Online',
+                'estimasi' => 'Dikirim melalui ojek online',
+                'biaya' => 15000,
             ],
             'ambil_di_toko' => [
                 'label' => 'Ambil di Toko',
@@ -61,7 +56,7 @@ class OrderPricingService
     public static function jadwalAntar(): array
     {
         return [
-            'Pagi (07:00 - 10:00)' => 'Pagi (07:00 - 10:00)',
+            'Pagi (07:00 - 09:00)' => 'Pagi (07:00 - 09:00)',
             'Siang (11:00 - 14:00)' => 'Siang (11:00 - 14:00)',
             'Sore (15:00 - 18:00)' => 'Sore (15:00 - 18:00)',
         ];
@@ -83,10 +78,8 @@ class OrderPricingService
     {
         return [
             'belum_dibayar' => ['label' => 'Belum Dibayar', 'badge' => 'bg-warning text-dark'],
-            'menunggu_verifikasi' => ['label' => 'Menunggu Verifikasi', 'badge' => 'bg-info text-dark'],
             'lunas' => ['label' => 'Lunas', 'badge' => 'bg-success text-white'],
             'gagal' => ['label' => 'Gagal', 'badge' => 'bg-danger text-white'],
-            'dibatalkan' => ['label' => 'Dibatalkan', 'badge' => 'bg-secondary text-white'],
         ];
     }
 
@@ -98,7 +91,7 @@ class OrderPricingService
             return 0;
         }
 
-        if ($jenisPengiriman === 'reguler' && $subtotal >= self::GRATIS_ONGKIR_MIN_SUBTOTAL) {
+        if ($jenisPengiriman === 'kurir_toko' && $subtotal >= self::GRATIS_ONGKIR_MIN_SUBTOTAL) {
             return 0;
         }
 

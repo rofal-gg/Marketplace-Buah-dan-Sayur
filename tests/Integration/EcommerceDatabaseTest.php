@@ -68,8 +68,8 @@ class EcommerceDatabaseTest extends TestCase
             ->post('/checkout', [
                 'alamat_id' => $alamat->id,
                 'metode_pembayaran' => 'transfer_bank',
-                'jenis_pengiriman' => 'reguler',
-                'jadwal_antar' => 'Pagi (07:00 - 10:00)',
+                'jenis_pengiriman' => 'kurir_toko',
+                'jadwal_antar' => 'Pagi (07:00 - 09:00)',
             ])
             ->assertRedirect();
 

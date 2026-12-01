@@ -82,7 +82,7 @@ class PesananController extends Controller
 
             $statusPembayaran = $pesananTerkunci->status_pembayaran;
             if ($statusPembayaran === 'belum_dibayar') {
-                $statusPembayaran = 'dibatalkan';
+                $statusPembayaran = 'gagal';
             }
 
             $pesananTerkunci->update([

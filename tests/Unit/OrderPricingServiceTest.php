@@ -9,10 +9,9 @@ class OrderPricingServiceTest extends TestCase
 {
     public function test_hitung_ongkos_kirim_berbagai_jenis(): void
     {
-        $this->assertSame(15000, OrderPricingService::hitungOngkosKirim('instan', 50000));
-        $this->assertSame(10000, OrderPricingService::hitungOngkosKirim('same_day', 50000));
-        $this->assertSame(7000, OrderPricingService::hitungOngkosKirim('reguler', 149999));
-        $this->assertSame(0, OrderPricingService::hitungOngkosKirim('reguler', 150000));
+        $this->assertSame(15000, OrderPricingService::hitungOngkosKirim('ojek_online', 50000));
+        $this->assertSame(7000, OrderPricingService::hitungOngkosKirim('kurir_toko', 149999));
+        $this->assertSame(0, OrderPricingService::hitungOngkosKirim('kurir_toko', 150000));
         $this->assertSame(0, OrderPricingService::hitungOngkosKirim('ambil_di_toko', 10000));
         $this->assertSame(0, OrderPricingService::hitungOngkosKirim('tidak_dikenal', 50000));
     }

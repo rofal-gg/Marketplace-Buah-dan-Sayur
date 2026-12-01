@@ -13,9 +13,9 @@ return new class extends Migration
             $table->string('kode_pesanan', 30)->unique();
             $table->foreignId('pengguna_id')->constrained('pengguna')->restrictOnDelete();
             $table->foreignId('alamat_id')->constrained('alamat')->restrictOnDelete();
-            $table->string('status', 30)->default('menunggu');
+            $table->string('status', 20)->default('menunggu');
             $table->string('metode_pembayaran', 30);
-            $table->string('status_pembayaran', 30)->default('belum_dibayar');
+            $table->string('status_pembayaran', 20)->default('belum_dibayar');
             $table->timestamp('dibayar_pada')->nullable();
             $table->string('jenis_pengiriman', 30);
             $table->string('jadwal_antar', 50);

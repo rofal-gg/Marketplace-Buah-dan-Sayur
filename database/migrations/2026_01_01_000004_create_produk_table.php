@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('kategori_id')->constrained('kategori')->restrictOnDelete();
             $table->string('nama', 150);
             $table->text('deskripsi')->nullable();
-            $table->string('satuan', 30);
+            $table->string('satuan', 20);
             $table->integer('harga');
             $table->decimal('stok', 10, 2)->default(0);
             $table->string('asal_daerah', 100);

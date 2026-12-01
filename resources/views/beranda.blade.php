@@ -57,7 +57,7 @@
                         </div>
                         <div class="featurs-content text-center">
                             <h5>Gratis Ongkir</h5>
-                            <p class="mb-0">Pengiriman reguler gratis min. belanja Rp 150.000</p>
+                            <p class="mb-0">Pengiriman kurir toko gratis min. belanja Rp 150.000</p>
                         </div>
                     </div>
                 </div>

@@ -89,8 +89,8 @@ class BladeRenderingTest extends TestCase
             'status' => 'menunggu',
             'metode_pembayaran' => 'transfer_bank',
             'status_pembayaran' => 'belum_dibayar',
-            'jenis_pengiriman' => 'reguler',
-            'jadwal_antar' => 'Pagi (07:00 - 10:00)',
+            'jenis_pengiriman' => 'kurir_toko',
+            'jadwal_antar' => 'Pagi (07:00 - 09:00)',
             'subtotal' => 56000,
             'ongkos_kirim' => 7000,
             'total_bayar' => 63000,
@@ -106,6 +106,24 @@ class BladeRenderingTest extends TestCase
         $produkPaginator = new LengthAwarePaginator([$produk], 1, 9, 1);
         $pesananPaginator = new LengthAwarePaginator([$pesanan], 1, 10, 1);
         $kategoriPaginator = new LengthAwarePaginator([$kategori], 1, 12, 1);
+
+        $ongkirPerJenis = [];
+        $ongkirLabelPerJenis = [];
+        foreach (OrderPricingService::jenisPengiriman() as $kode => $opsi) {
+            $ongkir = OrderPricingService::hitungOngkosKirim($kode, 56000);
+            $ongkirPerJenis[$kode] = $ongkir;
+            $ongkirLabelPerJenis[$kode] = $ongkir === 0
+                ? 'Gratis'
+                : OrderPricingService::rupiah($ongkir);
+        }
+
+        $infoStatus = OrderPricingService::statusPesanan()[$pesanan->status];
+        $infoBayar = OrderPricingService::statusPembayaran()[$pesanan->status_pembayaran];
+        $infoMetode = OrderPricingService::metodePembayaran()[$pesanan->metode_pembayaran];
+        $infoKirim = OrderPricingService::jenisPengiriman()[$pesanan->jenis_pengiriman];
+        $ongkirLabel = $pesanan->ongkos_kirim === 0
+            ? 'Gratis'
+            : OrderPricingService::rupiah($pesanan->ongkos_kirim);
 
         $this->actingAs($pelanggan);
 
@@ -134,12 +152,15 @@ class BladeRenderingTest extends TestCase
         $this->assertStringContainsString('Keranjang Belanja', view('pelanggan.keranjang.index', [
             'items' => new Collection([$keranjangItem]),
             'subtotal' => 56000,
+            'gratisOngkirMinimum' => OrderPricingService::GRATIS_ONGKIR_MIN_SUBTOTAL,
         ])->render());
 
         $this->assertStringContainsString('Ringkasan Pesanan', view('pelanggan.checkout.index', [
             'items' => new Collection([$keranjangItem]),
             'subtotal' => 56000,
             'daftarAlamat' => new Collection([$alamat]),
+            'ongkirPerJenis' => $ongkirPerJenis,
+            'ongkirLabelPerJenis' => $ongkirLabelPerJenis,
             'metodePembayaran' => OrderPricingService::metodePembayaran(),
             'jenisPengiriman' => OrderPricingService::jenisPengiriman(),
             'jadwalAntar' => OrderPricingService::jadwalAntar(),
@@ -147,10 +168,17 @@ class BladeRenderingTest extends TestCase
 
         $this->assertStringContainsString('TBS-20261201-0001', view('pelanggan.pesanan.index', [
             'daftarPesanan' => $pesananPaginator,
+            'statusPesananMap' => OrderPricingService::statusPesanan(),
+            'statusBayarMap' => OrderPricingService::statusPembayaran(),
         ])->render());
 
         $this->assertStringContainsString('Batalkan Pesanan', view('pelanggan.pesanan.show', [
             'pesanan' => $pesanan,
+            'infoStatus' => $infoStatus,
+            'infoBayar' => $infoBayar,
+            'infoMetode' => $infoMetode,
+            'infoKirim' => $infoKirim,
+            'ongkirLabel' => $ongkirLabel,
         ])->render());
 
         $this->assertStringContainsString('Budi Santoso', view('pelanggan.alamat.index', [
@@ -173,6 +201,8 @@ class BladeRenderingTest extends TestCase
             'totalPendapatan' => 56000,
             'pesananTerbaru' => new Collection([$pesanan]),
             'produkStokMenipis' => new Collection([$produk]),
+            'statusPesananMap' => OrderPricingService::statusPesanan(),
+            'statusBayarMap' => OrderPricingService::statusPembayaran(),
         ])->render());
 
         $this->assertStringContainsString('Manajemen Kategori', view('admin.kategori.index', [
@@ -192,8 +222,12 @@ class BladeRenderingTest extends TestCase
 
         $this->assertStringContainsString('Perbarui Status Pembayaran', view('admin.pesanan.show', [
             'pesanan' => $pesanan,
+            'infoStatus' => $infoStatus,
+            'infoBayar' => $infoBayar,
             'daftarStatusPesanan' => OrderPricingService::statusPesanan(),
             'daftarStatusPembayaran' => OrderPricingService::statusPembayaran(),
+            'metodeMap' => OrderPricingService::metodePembayaran(),
+            'kirimMap' => OrderPricingService::jenisPengiriman(),
         ])->render());
 
         $this->assertStringContainsString('Simpan Produk', view('admin.produk.form', [

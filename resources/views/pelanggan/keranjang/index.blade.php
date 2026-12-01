@@ -127,7 +127,7 @@
                                     <h5 class="mb-0 me-4">Pengiriman:</h5>
                                     <div class="text-end">
                                         @if ($subtotal >= $gratisOngkirMinimum)
-                                            <span class="badge bg-success">Gratis Ongkir Reguler Tersedia!</span>
+                                            <span class="badge bg-success">Gratis Ongkir Kurir Toko Tersedia!</span>
                                         @else
                                             <small class="text-muted">Dihitung saat checkout berdasarkan metode kirim</small>
                                         @endif

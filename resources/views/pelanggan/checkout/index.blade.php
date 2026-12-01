@@ -82,7 +82,7 @@
                                     @foreach ($jenisPengiriman as $kode => $opsi)
                                         @php
                                             $ongkirOpsi = $ongkirPerJenis[$kode];
-                                            $terpilihKirim = old('jenis_pengiriman', 'reguler') === $kode;
+                                            $terpilihKirim = old('jenis_pengiriman', 'kurir_toko') === $kode;
                                         @endphp
                                         <div class="col-md-6">
                                             <label class="border rounded p-3 h-100 d-block cursor-pointer">

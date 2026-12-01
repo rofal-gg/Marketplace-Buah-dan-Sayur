@@ -142,7 +142,7 @@
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="nav-kirim" role="tabpanel">
-                                    <p>Tersedia layanan pengiriman <strong>Instan (2-3 Jam)</strong>, <strong>Same Day</strong>, <strong>Reguler</strong> (gratis ongkir untuk belanja minimal Rp 150.000), serta <strong>Ambil di Toko</strong>. Anda juga dapat memilih jadwal antar Pagi, Siang, atau Sore saat checkout.</p>
+                                    <p>Tersedia layanan pengiriman <strong>Kurir Toko</strong>, <strong>Ojek Online</strong>, dan <strong>Ambil di Toko</strong>. Ongkir Kurir Toko gratis untuk belanja minimal Rp 150.000. Anda juga dapat memilih jadwal antar Pagi, Siang, atau Sore saat checkout.</p>
                                 </div>
                             </div>
                         </div>
